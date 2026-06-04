@@ -105,9 +105,12 @@ export abstract class BaseConfigurationResolver<T extends DebugConfiguration>
         }
         if (debugConfiguration.pythonPath === '${command:python.interpreterPath}' || !debugConfiguration.pythonPath) {
             const interpreterDetail = await getInterpreterDetails(workspaceFolder);
-            const interpreterPath = interpreterDetail
+            let interpreterPath = interpreterDetail
                 ? interpreterDetail.path
                 : await getSettingsPythonPath(workspaceFolder);
+            if (!interpreterPath || interpreterPath.length === 0) {
+                interpreterPath = [getOSType() === OSType.Windows ? 'python' : 'python3'];
+            }
             debugConfiguration.pythonPath = interpreterPath ? interpreterPath[0] : interpreterPath;
         } else {
             debugConfiguration.pythonPath = resolveVariables(
@@ -120,9 +123,12 @@ export abstract class BaseConfigurationResolver<T extends DebugConfiguration>
         if (debugConfiguration.python === '${command:python.interpreterPath}') {
             this.pythonPathSource = PythonPathSource.settingsJson;
             const interpreterDetail = await getInterpreterDetails(workspaceFolder);
-            const interpreterPath = interpreterDetail.path
+            let interpreterPath = interpreterDetail.path
                 ? interpreterDetail.path
                 : await getSettingsPythonPath(workspaceFolder);
+            if (!interpreterPath || interpreterPath.length === 0) {
+                interpreterPath = [getOSType() === OSType.Windows ? 'python' : 'python3'];
+            }
             debugConfiguration.python = interpreterPath ? interpreterPath[0] : interpreterPath;
         } else if (debugConfiguration.python === undefined) {
             this.pythonPathSource = PythonPathSource.settingsJson;

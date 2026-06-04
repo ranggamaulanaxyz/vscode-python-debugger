@@ -4,7 +4,7 @@ set -e
 
 npm install
 
-PYTHON_VERSION="$(py -3 --version | grep -Po "[\d\.]+")"
+PYTHON_VERSION="$(python3 --version | grep -Po "[\d\.]+")"
 echo "Default Python version: $PYTHON_VERSION"
 
 IFS="."
@@ -28,8 +28,8 @@ SESSION_LINE=$((FUNCTION_LINE - 1))
 SED_COMMAND="$SESSION_LINE"s/@nox.session\(python=\"3.7\"\)/@nox.session\(python=\"$PYTHON_VERSION\"\)/
 sed -i "$SED_COMMAND" noxfile.py
 
-py -3 -m pip install nox
-py -3 -m nox --session install_old_bundled_libs
+python3 -m pip install nox
+python3 -m nox --session install_old_bundled_libs
 
 mv noxfile_tmp.py noxfile.py
 
